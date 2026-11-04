@@ -1,0 +1,30 @@
+# Python virtual environments
+.venv/
+.venv-*/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Downloads
+downloads/
+
+# Build artifacts
+dist/
+build/
+.dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
