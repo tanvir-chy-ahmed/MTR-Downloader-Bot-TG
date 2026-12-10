@@ -1,0 +1,726 @@
+# INWIT — FINAL PRODUCT REQUIREMENTS DOCUMENT
+## Complete Telegram Media Utility & Automation Bot
+
+**Product Name:** INWIT  
+**Developer:** Tanvir  
+**Platform:** Telegram  
+**Framework:** Python + Aiogram 3  
+**Primary Engines:** yt-dlp, FFmpeg, Pillow  
+**Product Category:** Media Converter, Downloader & Everyday Utility Platform
+
+---
+
+# 1. PRODUCT VISION
+
+Transform the existing Telegram downloader into INWIT, a multifunctional media-processing and automation bot.
+
+INWIT should eliminate the need to visit advertisement-heavy websites for common media conversion, downloading, document processing and everyday utility operations.
+
+The user should be able to:
+
+1. Send a file or URL.
+2. Select an operation or let INWIT detect available operations.
+3. Monitor real-time processing.
+4. Receive the completed result directly in Telegram.
+
+The product must prioritize simplicity, speed, automation, reliability and minimal interaction.
+
+**Core philosophy: One bot. Multiple utilities. No unnecessary websites.**
+
+# 2. BRANDING AND IDENTITY
+
+Replace the existing bot identity completely.
+
+- Bot name: INWIT
+- Developer: Tanvir
+- Description: Media Utility & Automation Bot
+
+Branding must be consistent across:
+
+- /start message.
+- Main menu.
+- About section.
+- User-facing notifications.
+- Logs where appropriate.
+- Configuration and documentation.
+
+Use a modern, minimal, professional technology-oriented identity.
+
+# 3. EXISTING PROJECT AUDIT — MANDATORY
+
+Before changing the source code, inspect the entire existing project.
+
+Inspect:
+
+- Every Python source file.
+- filee.sh and its functionality.
+- Existing downloader.
+- yt-dlp configuration.
+- FFmpeg integration.
+- Existing Telegram handlers.
+- Inline keyboards and callback handlers.
+- Existing commands.
+- Configuration and secrets.
+- Current dependencies.
+- Temporary-file management.
+- Logging and error handling.
+
+Create a complete inventory of existing functionality.
+
+Preserve all working features, including existing supported downloader platforms, resolutions, formats, audio extraction and other useful operations.
+
+Do not remove working functionality just because it is not explicitly mentioned in this PRD.
+
+Adapt useful filee.sh concepts where appropriate, including batch processing, local file automation and context-aware operations.
+
+Do not blindly rewrite the entire project.
+
+# 4. MAIN MENU AND NAVIGATION
+
+Completely redesign the Telegram UI.
+
+The /start command should display:
+
+INWIT
+Developed by Tanvir
+
+What would you like to do?
+
+Main categories:
+
+1. Converter
+2. Downloader
+3. Audio Lab
+4. Video Lab
+5. Documents
+6. Image Lab
+7. Developer Tools
+8. Quick Tools
+9. Settings
+
+Use compact inline keyboards, meaningful icons, short labels and clean navigation.
+
+Requirements:
+
+- Consistent Back and Home navigation.
+- Avoid unnecessary Telegram messages.
+- Edit existing menu messages where possible.
+- Use pagination for large format lists.
+- Keep descriptions short.
+- Provide clear confirmation and error messages.
+- Every button must perform its advertised function.
+
+# 5. CONVERTER MODULE
+
+## 5.1 Image Conversion
+
+Implement:
+
+- PNG → JPG
+- JPG → PNG
+- WEBP → PNG
+- PNG → WEBP
+- GIF → PNG where appropriate
+- Image compression.
+- Image resizing.
+- Image cropping.
+- Image rotation.
+- Image flipping.
+
+Features:
+
+- Automatic file detection.
+- Quality selection.
+- Batch conversion.
+- Multiple output formats where applicable.
+- Preserve aspect ratio.
+- Display original and output file sizes.
+
+## 5.2 Audio Conversion
+
+Implement only the following required audio conversions:
+
+- MP3 → supported alternative formats where explicitly selected.
+- Audio extraction from video: MP4 → MP3.
+- Audio compression.
+- Audio metadata inspection.
+
+Do NOT implement these conversion options:
+
+- WAV conversion.
+- M4A conversion.
+- OGG conversion.
+- MP4 → WAV.
+
+Do not show removed formats in menus or advertise unsupported conversion options.
+
+## 5.3 Video Conversion and Processing
+
+Implement:
+
+- MP4 → MP3.
+- GIF → MP4.
+- Video compression.
+- Video thumbnail extraction.
+- Video trimming.
+- Video resizing.
+- Video rotation.
+- Frame extraction.
+
+Use FFmpeg and FFprobe.
+
+# 6. DOWNLOADER MODULE
+
+Preserve and upgrade the existing downloader.
+
+Use yt-dlp as the primary downloading engine and FFmpeg for merging and media processing.
+
+Supported platforms:
+
+- YouTube.
+- X / Twitter.
+- TikTok.
+- LinkedIn.
+- Additional supported yt-dlp platforms where permitted.
+
+## YouTube functionality
+
+- Retrieve video metadata.
+- Show video title and thumbnail.
+- Display available video resolutions.
+- Display available formats.
+- Download available video formats.
+- Download best available quality.
+- Extract MP3.
+- Offer available audio options.
+- Estimate file size when possible.
+- Display download speed.
+- Display upload progress.
+- Handle unavailable formats gracefully.
+
+## Download workflow
+
+1. User sends URL.
+2. Detect platform.
+3. Extract metadata.
+4. Display compact preview.
+5. Show available download choices.
+6. User selects format or quality.
+7. Start downloading.
+8. Display real-time progress.
+9. Upload result to Telegram.
+10. Display completion message.
+11. Clean temporary files.
+
+Never fabricate available formats, file sizes or progress.
+
+Respect platform restrictions, content permissions and access controls. No DRM circumvention.
+
+# 7. AUDIO LAB
+
+Implement:
+
+- MP3 audio cutter.
+- Audio merger.
+- Audio speed adjustment.
+- Volume adjustment.
+- Audio fade in/out.
+- Audio metadata viewer.
+- Audio loudness normalization.
+- Silence detection.
+- Stereo to mono conversion.
+- Telegram voice-message processing.
+- Audio-to-text transcription.
+- TXT transcription export.
+- SRT transcription export where timestamps are available.
+
+Support common incoming audio types where the processing engine supports them, without adding WAV, M4A or OGG conversion options to the user-facing conversion menu.
+
+Use a pluggable Whisper-compatible transcription engine.
+
+# 8. VIDEO LAB
+
+Implement:
+
+- Video compression.
+- Video thumbnail generator.
+- Video contact sheet.
+- GIF conversion.
+- Subtitle extraction.
+- Video metadata viewer.
+- Audio extraction as MP3.
+- Audio transcription from uploaded video.
+
+Display available video information:
+
+- Duration.
+- Resolution.
+- Frame rate.
+- Codec.
+- File size.
+- Audio stream information.
+
+# 9. DOCUMENTS AND PDF TOOLS
+
+Implement:
+
+- PDF → PNG.
+- PDF → JPG.
+- PNG → PDF.
+- JPG → PDF.
+- Multiple images → one PDF.
+- Merge PDFs.
+- Split PDFs.
+- Extract selected pages.
+- Rotate PDF pages.
+- Compress PDF.
+- PDF metadata.
+- Word counter.
+- Text extraction.
+- CSV → JSON.
+- JSON → CSV.
+- Markdown preview.
+- HTML → PDF where practical.
+
+Support page ranges and batch operations.
+
+Use appropriate PDF processing libraries such as PyMuPDF and pypdf.
+
+# 10. IMAGE LAB
+
+Implement:
+
+- Image compressor.
+- Image resizer.
+- Image cropper.
+- Image collage generator.
+- Image color picker.
+- HEX/RGB color extraction.
+- Dominant color palette extraction.
+- EXIF metadata viewer.
+- Grayscale effect.
+- Blur effect.
+- Sharpen effect.
+- Pixelate effect.
+- Rotate and flip.
+- Image redaction.
+- QR image reader.
+- OCR for supported images.
+
+Use Pillow and other appropriate libraries.
+
+# 11. DEVELOPER TOOLS
+
+Implement:
+
+- JSON formatter.
+- JSON validator.
+- JSON minifier.
+- Base64 encoder/decoder.
+- URL encoder/decoder.
+- SHA-256 hash generator.
+- SHA-512 hash generator.
+- MD5 hash generator.
+- UUID generator.
+- Regex tester.
+- XML formatter.
+- Text comparison/diff.
+- Unix timestamp converter.
+- CSV/JSON conversion.
+
+Keep the tools simple and return results directly in Telegram.
+
+# 12. QUICK TOOLS
+
+Include:
+
+## 12.1 QR Generator
+
+Users should be able to generate QR codes from:
+
+- URLs.
+- Plain text.
+- Contact information.
+- Wi-Fi credentials.
+
+Features:
+
+- Generate QR image.
+- Select image size.
+- Select error correction level.
+- Optional foreground/background color.
+- Download generated QR as PNG.
+- Validate input.
+- Provide a preview.
+
+Do not store submitted Wi-Fi credentials or other QR contents unnecessarily.
+
+## 12.2 Age Calculator
+
+Allow users to enter their date of birth.
+
+Calculate and display:
+
+- Age in years.
+- Remaining months.
+- Remaining days.
+- Total months lived.
+- Total days lived.
+- Next birthday date.
+- Days remaining until next birthday.
+
+Use proper calendar-date calculations, including leap years and month boundaries.
+
+Do not store birth dates unless the user explicitly requests a saved profile feature.
+
+## 12.3 Other Quick Utilities
+
+- Calculator.
+- Word counter.
+- Character counter.
+- Case converter.
+- Text cleaner.
+- Text-to-speech.
+- Unit converter.
+- Date difference calculator.
+- Time-zone converter.
+- QR reader.
+- Barcode generator.
+- Contact card generator.
+
+# 13. UNIVERSAL FILE INTELLIGENCE
+
+This should be one of INWIT's most important features.
+
+When a user uploads a file, automatically identify its type and display relevant actions.
+
+Examples:
+
+PNG:
+- Convert to JPG.
+- Convert to WEBP.
+- Compress.
+- Resize.
+- Crop.
+- Extract colors.
+- Read QR.
+- OCR.
+
+MP4:
+- Extract MP3.
+- Compress.
+- Trim.
+- Resize.
+- Generate thumbnail.
+- Generate contact sheet.
+- Transcribe audio.
+
+PDF:
+- Convert to PNG.
+- Convert to JPG.
+- Merge.
+- Split.
+- Compress.
+- Extract text.
+
+MP3:
+- Trim.
+- Compress.
+- Merge.
+- Change speed.
+- Normalize.
+- Transcribe.
+
+JSON:
+- Format.
+- Validate.
+- Minify.
+
+The bot should automatically detect supported operations without requiring users to navigate through the main menu first.
+
+# 14. LIVE TASK STATUS SYSTEM
+
+Build a reusable progress-management system shared across all modules.
+
+Possible states:
+
+- Waiting for input.
+- Validating.
+- Analyzing.
+- Queued.
+- Downloading.
+- Converting.
+- Processing.
+- Uploading.
+- Completed.
+- Failed.
+- Cancelled.
+
+Where available, show:
+
+- Percentage.
+- Processed size.
+- Total size.
+- Download speed.
+- Upload speed.
+- Estimated remaining time.
+- Current operation.
+
+Requirements:
+
+- Edit the same status message.
+- Refresh approximately every two seconds, subject to Telegram rate limits.
+- Use actual progress callbacks.
+- Do not fabricate progress.
+- Avoid excessive Telegram API calls.
+- Automatically remove obsolete status messages.
+- Keep final result messages accessible.
+- Add Cancel where supported.
+- Add Retry where appropriate.
+- Handle failures cleanly.
+
+# 15. TASK MANAGEMENT
+
+Every task should have:
+
+- Unique task ID.
+- Telegram user ID.
+- Operation type.
+- Input file information.
+- Output file information.
+- Current status.
+- Progress.
+- Start time.
+- Completion time.
+- Cancellation status.
+- Error details.
+
+Use a common task manager for downloads, conversions and processing.
+
+Implement:
+
+- Bounded worker queues.
+- Configurable concurrency.
+- Task cancellation.
+- Processing timeouts.
+- Failure recovery.
+- Proper cleanup.
+- Prevention of conflicting concurrent tasks.
+
+# 16. SETTINGS
+
+Create a compact settings section.
+
+Include:
+
+- Language.
+- Default output format.
+- Default quality.
+- Automatic cleanup.
+- Notification preferences.
+- Recent task history.
+- Active tasks.
+- About INWIT.
+- Version information.
+
+Persist necessary preferences using SQLite.
+
+# 17. TECHNICAL STACK
+
+Recommended technologies:
+
+| Component | Technology |
+|---|---|
+| Language | Python 3.13 |
+| Telegram framework | Aiogram 3 |
+| Downloader | yt-dlp |
+| Media processing | FFmpeg |
+| Media information | FFprobe |
+| Image processing | Pillow |
+| PDF processing | PyMuPDF / pypdf |
+| QR generation | qrcode |
+| Transcription | Whisper-compatible engine |
+| Database | SQLite |
+| Task processing | asyncio + bounded workers |
+| Logging | Python logging |
+
+Avoid unnecessary packages and duplicate libraries.
+
+# 18. RECOMMENDED PROJECT STRUCTURE
+
+Adapt the existing project to a clean modular structure.
+
+INWIT/
+├── bot.py
+├── config.py
+├── requirements.txt
+│
+├── core/
+│   ├── dispatcher.py
+│   ├── states.py
+│   ├── task_manager.py
+│   ├── cleanup.py
+│   └── callbacks.py
+│
+├── handlers/
+│   ├── start.py
+│   ├── menu.py
+│   ├── converter.py
+│   ├── downloader.py
+│   ├── audio.py
+│   ├── video.py
+│   ├── documents.py
+│   ├── images.py
+│   ├── developer_tools.py
+│   ├── quick_tools.py
+│   └── settings.py
+│
+├── services/
+│   ├── download_service.py
+│   ├── conversion_service.py
+│   ├── audio_service.py
+│   ├── video_service.py
+│   ├── pdf_service.py
+│   ├── image_service.py
+│   ├── transcription_service.py
+│   ├── qr_service.py
+│   └── age_calculator.py
+│
+├── keyboards/
+│   ├── main_menu.py
+│   ├── converter.py
+│   ├── downloader.py
+│   ├── utilities.py
+│   └── common.py
+│
+├── database/
+│   ├── models.py
+│   └── repository.py
+│
+├── utils/
+│   ├── validators.py
+│   ├── file_detection.py
+│   ├── progress.py
+│   └── logger.py
+│
+├── temp/
+├── logs/
+└── .env.example
+
+This is a suggested structure, not permission to duplicate existing modules unnecessarily.
+
+# 19. SECURITY AND RESOURCE MANAGEMENT
+
+Implement:
+
+- MIME and file-signature validation.
+- Filename sanitization.
+- Path traversal protection.
+- File-size restrictions.
+- Processing timeouts.
+- Per-user rate limiting.
+- Global concurrency limits.
+- Per-task temporary directories.
+- Secure token storage.
+- Automatic cleanup.
+- Safe archive extraction.
+- Protection against decompression bombs.
+- Proper subprocess handling.
+- No unsafe shell interpolation.
+- No user-controlled command execution.
+- Isolation between different users' files.
+
+Never expose secrets, internal filesystem paths or stack traces to Telegram users.
+
+# 20. TESTING REQUIREMENTS
+
+Test every feature, not just its interface.
+
+Test:
+
+- Start and navigation.
+- All inline keyboard callbacks.
+- Downloader platforms.
+- Available format selection.
+- Image conversions.
+- MP3 processing.
+- PDF operations.
+- QR generation.
+- Age calculation.
+- Transcription.
+- Universal file detection.
+- Progress updates.
+- Cancellation.
+- Concurrent operations.
+- Invalid files.
+- Invalid URLs.
+- Missing dependencies.
+- Network interruptions.
+- Telegram upload failures.
+- Automatic cleanup.
+- Bot restart and abandoned tasks.
+
+Do not mark a feature complete merely because its menu button exists.
+
+# 21. DEVELOPMENT PHASES
+
+Phase 1 — Existing codebase audit and feature inventory.
+
+Phase 2 — INWIT branding and UI redesign.
+
+Phase 3 — Existing downloader preservation and improvements.
+
+Phase 4 — Converter and media processing.
+
+Phase 5 — Audio Lab and Video Lab.
+
+Phase 6 — Documents and PDF tools.
+
+Phase 7 — Image Lab and Developer Tools.
+
+Phase 8 — Quick Tools, including QR Generator and Age Calculator.
+
+Phase 9 — Universal File Intelligence.
+
+Phase 10 — Task management, progress, cleanup and security.
+
+Phase 11 — Full testing, optimization and documentation.
+
+Complete phases incrementally and keep previously working functionality stable.
+
+# 22. FINAL DELIVERABLES
+
+Provide:
+
+1. Complete updated source code.
+2. Updated requirements.txt.
+3. Updated project structure.
+4. Configuration example.
+5. Installation instructions.
+6. FFmpeg installation instructions.
+7. First-run setup instructions.
+8. Complete feature inventory.
+9. Implemented versus pending feature list.
+10. Testing results.
+11. Known limitations.
+12. Instructions to run and maintain INWIT.
+
+Do not provide incomplete snippets when a complete updated file is needed.
+
+Do not claim functionality is implemented unless it has actually been implemented and tested.
+
+---
+
+# FINAL PRODUCT REQUIREMENT
+
+INWIT must not feel like a basic Telegram downloader.
+
+It should feel like a complete media utility and automation platform that users can operate directly from Telegram.
+
+The main experience should be:
+
+**Send → Detect → Choose → Process → Receive.**
+
+Prioritize a polished interface, minimum user interaction, reliable processing, actual progress reporting, automatic cleanup, modular architecture and preservation of all useful existing functionality.
+
+Developed by Tanvir.
