@@ -71,9 +71,9 @@ run_system_command() {
 
 install_system_packages() {
     if command_exists pkg; then
-        log "Termux detected. Installing Git, Python, FFmpeg and Node.js."
+        log "Termux detected. Installing Git, Python, FFmpeg, Node.js and Rust build tools."
         pkg update -y
-        pkg install -y git python ffmpeg nodejs
+        pkg install -y git python ffmpeg nodejs rust clang cmake make binutils
         return
     fi
 
@@ -103,6 +103,31 @@ install_system_packages() {
     fi
 
     die "No supported package manager was found. Install Python 3, pip, FFmpeg, ffprobe, Git and Node.js, then run this script again."
+}
+
+configure_termux_build() {
+    if ! command_exists pkg; then
+        return
+    fi
+
+    # pydantic-core is Rust code. Termux does not use glibc, so pip normally
+    # has to compile it locally instead of using a Linux wheel. Maturin needs
+    # this Android API level to choose the correct Rust target.
+    if [[ -z "${ANDROID_API_LEVEL:-}" ]]; then
+        ANDROID_API_LEVEL="24"
+        if command_exists getprop; then
+            device_api="$(getprop ro.build.version.sdk 2>/dev/null | tr -d '\r' || true)"
+            if [[ "$device_api" =~ ^[0-9]+$ ]] && (( device_api >= 24 )); then
+                ANDROID_API_LEVEL="$device_api"
+            fi
+        fi
+        export ANDROID_API_LEVEL
+    fi
+
+    # Keep memory use reasonable on phones. Users can override this before
+    # running the script: CARGO_BUILD_JOBS=4 bash setup.sh
+    export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-2}"
+    log "Termux Rust build enabled (Android API ${ANDROID_API_LEVEL}, ${CARGO_BUILD_JOBS} build jobs)."
 }
 
 find_python() {
@@ -167,6 +192,8 @@ PY
 
 log "Starting setup in $SCRIPT_DIR"
 
+configure_termux_build
+
 if ! command_exists python3 && ! command_exists python; then
     install_system_packages
 fi
@@ -174,6 +201,12 @@ fi
 # Install the media tools even when Python was already present.
 if ! command_exists ffmpeg || ! command_exists ffprobe || ! command_exists node; then
     install_system_packages
+fi
+
+# The first condition above may have installed Python before Termux was
+# configured, so make sure the Rust build tools are present as well.
+if command_exists pkg; then
+    pkg install -y rust clang cmake make binutils
 fi
 
 PYTHON_BIN="$(find_python)" || die "Python was not found after installation."
@@ -187,7 +220,11 @@ fi
 
 log "Installing Python packages."
 PIP_DISABLE_PIP_VERSION_CHECK=1 "$VENV_PYTHON" -m pip install --upgrade pip
-PIP_DISABLE_PIP_VERSION_CHECK=1 "$VENV_PYTHON" -m pip install -r "$SCRIPT_DIR/requirements.txt"
+if command_exists pkg; then
+    PIP_DISABLE_PIP_VERSION_CHECK=1 "$VENV_PYTHON" -m pip install --no-binary pydantic-core -r "$SCRIPT_DIR/requirements.txt"
+else
+    PIP_DISABLE_PIP_VERSION_CHECK=1 "$VENV_PYTHON" -m pip install -r "$SCRIPT_DIR/requirements.txt"
+fi
 
 if [[ ! -f "$SCRIPT_DIR/main_logo.png" ]]; then
     warn "main_logo.png is missing. The bot can run, but it cannot set its profile photo."

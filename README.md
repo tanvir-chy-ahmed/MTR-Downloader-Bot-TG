@@ -32,7 +32,7 @@ fi
 bash setup.sh
 ```
 
-You do **not** need to install Python first. `setup.sh` installs Python, FFmpeg, Node.js, the project packages and everything else that is needed. It then asks for your BotFather token and starts the bot.
+You do **not** need to install Python first. `setup.sh` installs Python, FFmpeg, Node.js, Rust build tools, the project packages and everything else that is needed. Termux may take several minutes to compile one dependency the first time. It then asks for your BotFather token and starts the bot.
 
 Keep Termux open while the bot is running. Press `Ctrl+C` to stop it.
 
@@ -105,6 +105,7 @@ On Windows, use the command shown in [WINDOWS.md](WINDOWS.md).
 ## Troubleshooting
 
 - **No bot token found:** run `bash setup.sh` again and enter the token from BotFather.
+- **`pydantic-core` / Android API error:** update the project with `git pull`, then run `bash setup.sh` again. The updated script installs Rust and sets the Android API level automatically; the first build can take several minutes.
 - **FFmpeg not found:** close and reopen the terminal, then run `bash setup.sh` again. FFmpeg and `ffprobe` must be available on the system PATH.
 - **YouTube extraction warning:** the setup script installs Node.js. If YouTube still blocks a public link, try another link or configure a Netscape-format `cookies.txt` using `"cookies_file"` in `secrets.json`. Private or access-controlled content is not bypassed.
 - **The bot stops when the terminal closes:** run it inside `tmux`, `screen` or a server service if you need it to stay online.
